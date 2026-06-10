@@ -159,63 +159,77 @@ alter table public.orders enable row level security;
 -- ==========================================
 
 -- User Roles Policies
+drop policy if exists "Allow read of own user role" on public.user_roles;
 create policy "Allow read of own user role"
   on public.user_roles for select
   using (auth.uid() = user_id or is_admin());
 
+drop policy if exists "Allow admin full control of user roles" on public.user_roles;
 create policy "Allow admin full control of user roles"
   on public.user_roles for all
   using (is_admin());
 
 -- Profiles Policies
+drop policy if exists "Allow public read of profiles" on public.profiles;
 create policy "Allow public read of profiles"
   on public.profiles for select
   using (true);
 
+drop policy if exists "Allow users to update their own profile" on public.profiles;
 create policy "Allow users to update their own profile"
   on public.profiles for update
   using (auth.uid() = id or is_admin());
 
+drop policy if exists "Allow users to insert their own profile" on public.profiles;
 create policy "Allow users to insert their own profile"
   on public.profiles for insert
   with check (auth.uid() = id);
 
 -- Categories Policies
+drop policy if exists "Allow public read of active categories" on public.categories;
 create policy "Allow public read of active categories"
   on public.categories for select
   using (is_active = true or is_admin());
 
+drop policy if exists "Allow admin full control of categories" on public.categories;
 create policy "Allow admin full control of categories"
   on public.categories for all
   using (is_admin());
 
 -- Products Policies
+drop policy if exists "Allow public read of active and in-stock products" on public.products;
 create policy "Allow public read of active and in-stock products"
   on public.products for select
   using ((is_active = true and stock > 0) or is_admin());
 
+drop policy if exists "Allow admin full control of products" on public.products;
 create policy "Allow admin full control of products"
   on public.products for all
   using (is_admin());
 
 -- Product Images Policies
+drop policy if exists "Allow public read of product images" on public.product_images;
 create policy "Allow public read of product images"
   on public.product_images for select
   using (true);
 
+drop policy if exists "Allow admin full control of product images" on public.product_images;
 create policy "Allow admin full control of product images"
   on public.product_images for all
   using (is_admin());
 
 -- Orders Policies
+drop policy if exists "Allow users to view own orders" on public.orders;
 create policy "Allow users to view own orders"
   on public.orders for select
   using (auth.uid() = user_id or is_admin());
 
+drop policy if exists "Allow anyone to insert orders (checkout)" on public.orders;
 create policy "Allow anyone to insert orders (checkout)"
   on public.orders for insert
   with check (true);
 
+drop policy if exists "Allow admin full control of orders" on public.orders;
 create policy "Allow admin full control of orders"
   on public.orders for all
   using (is_admin());
