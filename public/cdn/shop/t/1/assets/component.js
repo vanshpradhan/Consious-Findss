@@ -1,0 +1,1 @@
+import './component80b3.js';

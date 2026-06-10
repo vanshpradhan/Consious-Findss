@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Center the header logo across the storefront */
+.header__columns {
+  position: relative !important;
+}
+
+.header-logo {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Force all text in admin pages to be black, preserving semantic color alerts and white text buttons */
+.admin-page-root,
+.admin-page-root :not(.text-red-600):not(.text-green-700):not(.text-amber-600):not(.text-green-600):not(.text-yellow-700):not(.text-red-700):not(.text-amber-700):not(.text-white):not(.admin-white-text) {
+  color: #000000 !important;
+}
+
+/* Force white text on elements with text-white or admin-white-text classes or black buttons */
+.admin-page-root .text-white,
+.admin-page-root .admin-white-text,
+.admin-page-root button.bg-black,
+.admin-page-root a.bg-black,
+.admin-white-text,
+.text-white {
+  color: #ffffff !important;
+}
+
+/* Force clean white background and black text on all input, select, and textarea elements in the admin portal to override legacy storefront dark styles */
+.admin-page-root input:not([type="checkbox"]):not([type="radio"]),
+.admin-page-root select,
+.admin-page-root textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.admin-page-root select option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Force all category/collection cards to have a consistent premium 4/6 aspect ratio and cover images */
+.collection-card {
+  --ratio: 4 / 6 !important; /* 4 / 6 aspect ratio */
+}
+
+.collection-card__inner {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important; /* Push text overlay to the bottom */
+  height: 100% !important;
+}
+
+.collection-card__inner .resource-image,
+.collection-card__inner .collection-card__image {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1 !important;
+}
+
+.collection-card__inner .resource-image img,
+.collection-card__inner .collection-card__image img,
+.collection-card__inner img {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+.collection-card__inner .collection-card__content {
+  position: relative !important;
+  z-index: 2 !important; /* Position overlay text on top of background image */
+  background: rgba(0, 0, 0, 0.65) !important; /* Premium semi-transparent dark banner overlay */
+  width: 100% !important;
+  padding: 12px 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure overlay text is crisp, white, and highly readable */
+.collection-card__inner .collection-card__content p,
+.collection-card__inner .collection-card__content span,
+.collection-card__inner .collection-card__content a {
+  color: #ffffff !important;
+}
+
+/* Force all text in checkout page to be black, preserving white text on buttons and cart badges */
+.checkout-page-root,
+.checkout-page-root :not(.text-white):not(.admin-white-text) {
+  color: #000000 !important;
+}
+
+/* Force clean white background and black text on all input, select, and textarea elements in the checkout page to override theme/dark-mode styles */
+.checkout-page-root input:not([type="checkbox"]):not([type="radio"]),
+.checkout-page-root select,
+.checkout-page-root textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #d1d5db !important;
+}

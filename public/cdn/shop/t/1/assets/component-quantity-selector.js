@@ -1,0 +1,1 @@
+import './component-quantity-selector1920.js';
